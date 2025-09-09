@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="uk">
+
+<head>
+  <meta charset="utf-8" />
+  <title>Тест: Який ви переговорник?</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --green: #42ac35;
+      --green-600: #3a982f;
+      --white: #fff;
+      --border: #e6e6e6;
+      --muted: #6b7280;
+      --danger: #b91c1c;
+      --bg: #f6fbf6;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Inter, Arial, sans-serif;
+      color: #0f172a
+    }
+
+    .header {
+      background: var(--green);
+      color: var(--white);
+      padding: 20px
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 24px
+    }
+
+    h1 {
+      margin: 0 0 6px
+    }
+
+    .muted {
+      color: var(--white);
+      opacity: .9
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin: 14px 0;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, .04)
+    }
+
+    .pill {
+      display: inline-block;
+      background: #e8f7e6;
+      color: #14532d;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-weight: 700
+    }
+
+    label {
+      font-weight: 600;
+      display: block;
+      margin-bottom: 6px
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      outline: none;
+      box-sizing: border-box
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--green)
+    }
+
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px
+    }
+
+    /* поля в стовпчик */
+    .q {
+      margin: 10px 0 8px;
+      font-weight: 700
+    }
+
+    .row {
+      display: flex;
+      flex-direction: column;
+      gap: 10px
+    }
+
+    .opt {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 10px
+    }
+
+    .opt input {
+      transform: scale(1.2);
+      margin-top: 2px
+    }
+
+    .btn {
+      cursor: pointer;
+      border-radius: 12px;
+      border: 2px solid var(--green);
+      background: var(--green);
+      color: var(--white);
+      padding: 12px 16px;
+      font-weight: 800
+    }
+
+    .btn:hover {
+      background: var(--green-600);
+      border-color: var(--green-600)
+    }
+
+    .hidden {
+      display: none
+    }
+
+    .err {
+      border-color: #fecaca;
+      background: #fff1f2
+    }
+
+    .errMsg {
+      color: var(--danger);
+      font-weight: 600;
+      margin-top: 6px
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: var(--white);
+      display: none;
+      z-index: 50;
+      overflow: auto
+    }
+
+    .overlay .wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 28px
+    }
+
+    .bigScore {
+      font-size: 52px;
+      font-weight: 900;
+      color: var(--green);
+      margin: 12px 0
+    }
+
+    .spinnerWrap {
+      position: fixed;
+      inset: 0;
+      background: rgba(255, 255, 255, .8);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 40
+    }
+
+    .spinner {
+      width: 54px;
+      height: 54px;
+      border: 6px solid #e5e7eb;
+      border-top-color: var(--green);
+      border-radius: 50%;
+      animation: spin 1s linear infinite
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg)
+      }
+    }
+
+    /* Легка комбо-бібліотека (стилі) */
+    .combo {
+      position: relative
+    }
+
+    .combo input {
+      width: 100%
+    }
+
+    .combo-list {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 100%;
+      margin-top: 6px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      max-height: 260px;
+      overflow: auto;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, .08);
+      z-index: 10
+    }
+
+    .combo-item {
+      padding: 10px 12px;
+      cursor: pointer
+    }
+
+    .combo-item:hover,
+    .combo-item.active {
+      background: #f0faf0
+    }
+
+    .combo-empty {
+      padding: 10px 12px;
+      color: #6b7280
+    }
+  </style>
+</head>
+
+<body>
+  <div class="header">
+    <div class="container">
+      <h1>Тест: Який ви переговорник?</h1>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- РОЗДІЛ 1: ПІБ / Посада -->
+    <div id="sectionIntro" class="card">
+      <div class="pill">Крок 1 з 2</div>
+      <h2 style="margin:6px 0 0">Дані учасника</h2>
+      <p style="color:#475569;margin-top:6px">Оберіть зі списку або почніть вводити — список відфільтрується
+        автоматично.</p>
+
+      <div class="stack">
+        <div class="combo">
+          <label for="fullName">ПІБ</label>
+          <input id="fullName" type="text" placeholder="Почніть вводити прізвище або ім’я" autocomplete="off">
+          <div id="nameErr" class="errMsg hidden">Вкажіть ПІБ.</div>
+        </div>
+        <div class="combo">
+          <label for="position">Посада</label>
+          <input id="position" type="text" placeholder="Почніть вводити назву посади" autocomplete="off">
+          <div id="posErr" class="errMsg hidden">Вкажіть посаду.</div>
+        </div>
+      </div>
+
+      <div style="margin-top:12px">
+        <button id="startBtn" class="btn">Перейти до запитань</button>
+      </div>
+    </div>
+
+    <!-- РОЗДІЛ 2: ПИТАННЯ -->
+    <div id="sectionQuiz" class="card hidden">
+      <div class="pill">Крок 2 з 2</div>
+      <h2 style="margin:6px 0 0">Питання</h2>
+      <div id="form"></div>
+      <div id="validationMsg" class="errMsg hidden" style="margin-top:6px"></div>
+      <div style="margin-top:14px">
+        <button id="submitBtn" class="btn">Завершити тест</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ПОВНОЕКРАННИЙ РЕЗУЛЬТАТ -->
+  <div id="overlay" class="overlay">
+    <div class="wrap">
+      <div class="pill">Результат</div>
+      <h2 style="margin:8px 0 0">Дякуємо за проходження!</h2>
+      <div id="summaryWho" style="color:#475569"></div>
+      <div class="bigScore" id="summaryScore">0</div>
+      <div id="summaryText" style="font-size:18px;line-height:1.55"></div>
+    </div>
+  </div>
+
+  <!-- Блокуючий спінер -->
+  <div id="spinner" class="spinnerWrap">
+    <div class="spinner" aria-label="Збереження..."></div>
+  </div>
+
+  <script>
+    /* ===== CONFIG (Apps Script) ===== */
+    const ENDPOINT_URL = 'https://script.google.com/macros/s/AKfycbyfzvbykRBQLAjnHzdZwS2z0gUteZfMKG9-kb5VFpbJJQrYbtLsgX8pobmGdnyxsU5s/exec';
+    const SHARED_SECRET = 'PUT_A_STRONG_SECRET_HERE';
+
+    /* ===== Дані для комбобоксу ===== */
+    const NAMES = [
+      "Іванченко Дарія Сергіївна", "Чорнухіна Ірина Олександрівна", "Буслова Альона Сергіївна", "Воробей Яна Юріївна", "Бабіч Руслан Андрійович", "Романенко Анна Вікторівна", "Бойко Вікторія Дмитрівна", "Дмитрашина Ірина Сергіївна", "Шульга Анна Вікторівна", "Прянікова Наталія Станіславівна", "Маслова Наталя Олексіївна", "Шуть Тетяна Євгенівна", "Ріпа Антон Миколаївич", "Стешенко Надія Миколаївна", "Білоус Людмила Олександрівна", "Данько Світлана Володимирівна", "Кудренко Оксана Валентинівна", "Горбач Тетяна Миколаївна", "Балакіна Вікторія Олегівна", "Наконечна Тетяна Юріївна", "Басок Олена Олександрівна", "Світальський Костянтин Юрійович", "Панченко Анна Валеріївна", "Кобзар Тетяна Григорівна", "Хлівецька Майя Олександрівна", "Півторайко Вікторія Вікторівна", "Майберов Всеволод Володимирович", "Курочка Євген Анатолійович", "Коробейко Павло Олегович", "Маєвська Єлєна Вікторівна", "Пінкевич Анна Костянтинівна", "Слободян Марія Петрівна", "Глинський Сергій Олексійович", "Габрись Юлія Олександрівна", "Шуть Олександра Євгенівна", "Ковтонюк Євгенія Миколаївна", "Фоміченко Яна Олександрівна", "Нечитайло Валерій Васильович", "Шаповалова Марина Миколаївна", "Андрієнко Катерина Вікторівна", "Лебедєв Володимир Володимирович", "Ібраімова Марія Василівна", "Осипенко Валерія", "Шевченко Любов Миколаївна", "Комарницька Наталія Вікторівна", "Симонова Людмила Станіславівна", "Горбовський Олександр Вікторович", "Городиська Жанна Анатоліївна", "Охота Ірина Анатоліївна", "Мікулскас Гінтарас", "Ліскович Світлана Олександрівна", "Шуть Олександра Євгенівна", "Літвінов Єгор Олександрович", "Грибовська Юлія Володимирівна", "Габрись Юлія Олександрівна", "Омельковець Ольга Анатоліївна", "Золоторев Євгеній Олександрович", "Казанцева Дар'я Миколаївна", "Лєбєдєва Анна Олександрівна", "Романенко Анна Вікторівна", "Марченко Юрій Володимирович", "Скубченко Катерина Вікторівна", "Хлівецька Майя Олександрівна", "Наконечна Тетяна Юріївна", "Мельнійчук Лариса Мартинівна", "Дудник Аліна Василівна", "Касян Ігор Володимирович", "Іваненко Яна Ігорівна", "Литвиненко Олександр Ігорович", "Кравченко Каріна Сергіївна", "Мирошниченко Наталія", "Козлова Ольга Миколаївна"
+    ];
+    const POSITIONS = [
+      "Директор комерційний", "Старший менеджер категорійний", "Менеджер категорійний", "Начальник відділу групи товарів \"Швидкопсуючих харчових продуктів\"", "Старший асистент менеджера", "Фахівець з маркування товарів ВІ та ВТМ", "Старший категорійний менеджер", "Керівник відділу управління товарами власної торгової марки", "Начальник відділу групи товарів \"Овочі та фрукти\"", "Заступник директора комерційного з швидкопсуючих товарів", "Начальник відділу групи непродовольчих товарів", "Начальник відділу групи товарів \"Бакалія\"", "Начальник відділу групи товарів \"Напої та цигарки\"", "Начальник відділу групи товарів \"Гастрономія\"", "Начальник відділу групи товарів \"Солодка бакалія\"", "Начальник відділу групи товарів \"Побутова хімія та косметика\"", "Директор департаменту розвитку торгівлі", "Асистент менеджера", "A39 Відділ управління товарними запасами", "A68 Відділ закупівель МШП та витратних матеріалів", "A22 Відділу розвитку власного виробництва"
+    ];
+
+    /* ===== Легка комбо-бібліотека (без залежностей) ===== */
+    class MicroCombo {
+      constructor(input, options) {
+        this.input = input;
+        this.data = options.data || [];
+        this.placeholder = options.placeholder || '';
+        this.min = options.min || 0; // 0 — показує весь список при фокусі
+        this.caseSensitive = !!options.caseSensitive;
+        this.idx = -1;
+
+        this.wrap = input.parentElement;
+        this.list = document.createElement('div');
+        this.list.className = 'combo-list hidden';
+        this.wrap.appendChild(this.list);
+
+        input.addEventListener('input', () => this.render());
+        input.addEventListener('focus', () => this.render());
+        input.addEventListener('blur', () => setTimeout(() => this.hide(), 120));
+        input.addEventListener('keydown', (e) => this.onKey(e));
+      }
+      norm(s) { return this.caseSensitive ? s : (s || '').toLowerCase(); }
+      filter(q) {
+        const nQ = this.norm(q);
+        if (nQ.length < this.min) return [];
+        return this.data.filter(x => this.norm(x).includes(nQ)).slice(0, 200);
+      }
+      render() {
+        const q = this.input.value;
+        const items = this.filter(q);
+        this.list.innerHTML = '';
+        this.idx = -1;
+        if (!items.length) {
+          const empty = document.createElement('div');
+          empty.className = 'combo-empty';
+          empty.textContent = 'Нічого не знайдено';
+          this.list.appendChild(empty);
+        } else {
+          items.forEach((txt, i) => {
+            const it = document.createElement('div');
+            it.className = 'combo-item';
+            it.textContent = txt;
+            it.addEventListener('mousedown', (e) => { e.preventDefault(); this.choose(txt); });
+            this.list.appendChild(it);
+          });
+        }
+        this.show();
+      }
+      show() { this.list.classList.remove('hidden'); }
+      hide() { this.list.classList.add('hidden'); }
+      choose(val) { this.input.value = val; this.hide(); }
+      onKey(e) {
+        const items = Array.from(this.list.querySelectorAll('.combo-item'));
+        if (!items.length) return;
+        if (e.key === 'ArrowDown') { e.preventDefault(); this.idx = Math.min(this.idx + 1, items.length - 1); this.highlight(items); }
+        if (e.key === 'ArrowUp') { e.preventDefault(); this.idx = Math.max(this.idx - 1, 0); this.highlight(items); }
+        if (e.key === 'Enter' && this.idx >= 0) { e.preventDefault(); this.choose(items[this.idx].textContent); }
+      }
+      highlight(items) {
+        items.forEach((el, i) => el.classList.toggle('active', i === this.idx));
+        const el = items[this.idx];
+        if (el) {
+          const r = el.getBoundingClientRect(); const pr = this.list.getBoundingClientRect();
+          if (r.bottom > pr.bottom) this.list.scrollTop += r.bottom - pr.bottom;
+          if (r.top < pr.top) this.list.scrollTop -= pr.top - r.top;
+        }
+      }
+    }
+
+    /* ініціалізація комбобоксів */
+    const nameInput = document.getElementById('fullName');
+    const posInput = document.getElementById('position');
+    new MicroCombo(nameInput, { data: NAMES, min: 0 });
+    new MicroCombo(posInput, { data: POSITIONS, min: 0 });
+
+    /* ===== Ваги / інтерпретація / питання (як було) ===== */
+    const SCORE_MAP = { A: 3, B: 2, C: 1 };
+    function interpretation(total) {
+      if (total >= 60 && total <= 72) {
+        return "Ви поганий співрозмовник. Вас усе дратує й нервує. Найімовірніше, проблема не в опоненті, а у вас самих. Людина стає поганим перемовником лише в одному випадку — якщо цілеспрямовано працює над цим. Жодні перемовини не обходяться без тертя, і вам доведеться це прийняти. Пам’ятайте головну мету вашої зустрічі й жертвуйте дрібницями заради її досягнення. Будьте спокійнішими, говоріть лише по суті, без зайвих емоцій. Чим більше ви проявите уваги до співрозмовника, тим кращими будуть результати перемовин. Вам необхідно працювати над собою й вчитися вести діалог.";
+      } else if (total >= 45 && total <= 59) {
+        return "Ви не ідеальний перемовник. З вами можна домовитися, але вам ще бракує деяких якостей хорошого співрозмовника. Вам не варто робити поспішних висновків і зациклюватися на манері розмови. Краще вдумайтеся в сенс слів співрозмовника, не шукайте в них прихованого підтексту. Навчіться інтерпретувати жести опонента. Не намагайтеся обов’язково лідирувати в розмові. Взаєморозуміння полегшує перемовини.";
+      } else if (total >= 36 && total <= 44) {
+        return "Ви хороший співрозмовник. Ви спокійні, розумієте невербальну інформацію. Однак іноді ви відмовляєтеся допомогти партнеру. Ввічливо перепитуйте його. Робіть паузу перед відповіддю: зволікати з нею можна до 25 секунд — це нормально. Підлаштовуйте темп своєї мови під манеру розмови співрозмовника, намагайтеся уникати агресивних жестів — і ви матимете репутацію цікавого співрозмовника.";
+      } else if (total >= 25 && total <= 35) {
+        return "Ви чудовий співрозмовник. Ви вмієте слухати, ваш стиль ділового та неформального спілкування може бути прикладом для оточення. Ви досконало оволоділи мистецтвом ведення перемовин. Але досконалості немає меж: можна стати ще більш розкутою людиною, відмовитися від деяких манер і звичок. Хороший перемовник — не той, хто обдарований від природи, а той, хто зробив себе таким. Не забувайте про це.";
+      }
+      return "Інтерпретація недоступна для цієї суми балів.";
+    }
+
+    const items = [
+      {
+        q: "1. Співрозмовник не дає вам і слова сказати, хоча у вас є свої аргументи.",
+        A: "буду дратуватися;", B: "не знаю, як себе поведу;", C: "ну й нехай собі виговориться."
+      },
+      {
+        q: "2. Співрозмовник постійно перебиває вас.",
+        A: "докоряю співрозмовнику за його нетерплячість;", B: "реагую по-різному;", C: "важливо, щоб я залишався коректним."
+      },
+      {
+        q: "3. Співрозмовник не дивиться мені в очі, і я навіть не впевнений, чи він мене слухає.",
+        A: "я дратуюся;", B: "реагую по-різному;", C: "абсолютно спокійний."
+      },
+      {
+        q: "4. Співрозмовник «переливає з пустого в порожнє».",
+        A: "мене це злить;", B: "реагую по-різному;", C: "дочекаюся завершення його монологу."
+      },
+      {
+        q: "5. Співрозмовник постійно метушиться.",
+        A: "мені це не подобається;", B: "реагую по-різному;", C: "я спокійний."
+      },
+      {
+        q: "6. Співрозмовник ніколи не усміхається.",
+        A: "ніяково якось із такими;", B: "не знаю, як на це відреагую;", C: "це його проблеми."
+      },
+      {
+        q: "7. Що б я не сказав — у нього вже готове запитання або коментар.",
+        A: "от зануда;", B: "не знаю, як на це відреагую;", C: "продовжую розмову, ніби нічого не сталося."
+      },
+      {
+        q: "8. Він завжди охолоджує мій запал.",
+        A: "прикро;", B: "можу відреагувати на це по-різному;", C: "мене це не хвилює."
+      },
+      {
+        q: "9. Він спростовує будь-які мої доводи.",
+        A: "я вкрай незадоволений;", B: "реагую по-різному;", C: "я спокійний."
+      },
+      {
+        q: "10. Співрозмовник ловить мене на слові й перекручує аргументи.",
+        A: "неможливо зберігати холоднокровність;", B: "не можу передбачити свою реакцію;", C: "це не привід для хвилювань."
+      },
+      {
+        q: "11. Він постійно робить вигляд, що чогось не розчув.",
+        A: "ну не можна ж так;", B: "не знаю, як відреагую;", C: "не розчув — повторю ще раз."
+      },
+      {
+        q: "12. Я ще не договорив, а він стверджує, що вже все зрозумів і з усім згоден.",
+        A: "теж мені — розумник знайшовся;", B: "не знаю, як відреагую;", C: "ну й гаразд."
+      },
+      {
+        q: "13. Він зайнятий чимось стороннім — крутить у руках олівець, протирає скельця окулярів, і я не впевнений, що він сприймає мою інформацію.",
+        A: "це дуже незручне положення;", B: "мені складно оцінити його поведінку;", C: "моя справа — висловитися."
+      },
+      {
+        q: "14. Співрозмовник узурпував право робити висновки.",
+        A: "не люблю, коли так відбувається;", B: "не знаю, якою буде моя реакція;", C: "ну, якщо йому так зручніше…"
+      },
+      {
+        q: "15. Співрозмовник намагається встрявати в моє оповідання.",
+        A: "це викликає у мене крайнє невдоволення;", B: "не знаю, як я відреагую;", C: "я абсолютно спокійний."
+      },
+      {
+        q: "16. Співрозмовник дивиться на мене не кліпаючи.",
+        A: "це викликає у мене крайнє невдоволення;", B: "не знаю, як відреагую;", C: "я абсолютно спокійний."
+      },
+      {
+        q: "17. Погляд у нього оцінючий.",
+        A: "це мене непокоїть;", B: "не знаю, якою буде моя реакція;", C: "це його право."
+      },
+      {
+        q: "18. Що б я не запропонував, він одразу погоджується.",
+        A: "хто ж так веде перемовини;", B: "не знаю, як відреагую;", C: "тим краще."
+      },
+      {
+        q: "19. Співрозмовник явно переграє, демонструючи увагу — занадто часто киває, ахає й підтакує.",
+        A: "ситуація не з приємних;", B: "мені складно оцінити таку поведінку;", C: "ну і що."
+      },
+      {
+        q: "20. Я намагаюся говорити серйозно, а йому все б жарти жартувати.",
+        A: "нестерпна людина;", B: "не можу передбачити свою реакцію;", C: "у мене свій стиль переговорів, у нього — свій."
+      },
+      {
+        q: "21. Співрозмовник часто подивляється на годинник.",
+        A: "міг би бути й інтелігентнішим;", B: "не знаю, як на це реагувати;", C: "важливо, що я не поспішаю."
+      },
+      {
+        q: "22. Співрозмовник кидає всі свої справи й усю увагу переключає на мене.",
+        A: "аж ніяково стає;", B: "мені важко оцінити його поведінку;", C: "мені це подобається."
+      },
+      {
+        q: "23. Співрозмовник поводиться так, ніби я віднімаю в нього час.",
+        A: "таких треба ставити на місце;", B: "не можу передбачити свою реакцію;", C: "ну й нехай собі хизується."
+      },
+      {
+        q: "24. Він завершує всі висловлювання фразою «Ви теж так думаєте?».",
+        A: "що за дурна манера;", B: "не знаю, як це оцінити;", C: "спокійно відповідаю, що саме я думаю."
+      },
+    ];
+
+    /* ===== Рендер форми ===== */
+    const form = document.getElementById("form");
+    items.forEach((item, idx) => {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.id = `card-${idx}`;
+
+      const h = document.createElement("div");
+      h.className = "q";
+      h.textContent = item.q;
+      card.appendChild(h);
+
+      const row = document.createElement("div");
+      row.className = "row";
+
+      ["A", "B", "C"].forEach(letter => {
+        const id = `q${idx}_${letter}`;
+        const wrap = document.createElement("label");
+        wrap.className = "opt";
+        wrap.innerHTML = `
+      <input type="radio" name="q${idx}" id="${id}" value="${letter}">
+      <span><strong>${letter}</strong>: ${item[letter]}</span>
+    `;
+        row.appendChild(wrap);
+      });
+
+      const err = document.createElement("div");
+      err.className = "errMsg hidden";
+      err.id = `err-${idx}`;
+      err.textContent = "Оберіть варіант відповіді.";
+      card.appendChild(row);
+      card.appendChild(err);
+
+      form.appendChild(card);
+    });
+
+    /* ===== Перехід між розділами ===== */
+    const sectionIntro = document.getElementById("sectionIntro");
+    const sectionQuiz = document.getElementById("sectionQuiz");
+    const startBtn = document.getElementById("startBtn");
+    const nameErr = document.getElementById("nameErr");
+    const posErr = document.getElementById("posErr");
+
+    startBtn.addEventListener("click", () => {
+      let ok = true;
+      const fullName = document.getElementById("fullName");
+      const position = document.getElementById("position");
+      [[fullName, nameErr], [position, posErr]].forEach(([inp, err]) => {
+        const v = (inp.value || "").trim();
+        if (!v) { err.classList.remove("hidden"); inp.classList.add("err"); ok = false; }
+        else { err.classList.add("hidden"); inp.classList.remove("err"); }
+      });
+      if (!ok) return;
+      sectionIntro.classList.add("hidden");
+      sectionQuiz.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    /* ===== Підрахунок ===== */
+    function compute() {
+      const answers = [];
+      let total = 0;
+      let allOk = true;
+
+      for (let i = 0; i < items.length; i++) {
+        const sel = document.querySelector(`input[name="q${i}"]:checked`);
+        const card = document.getElementById(`card-${i}`);
+        const err = document.getElementById(`err-${i}`);
+        if (!sel) {
+          allOk = false;
+          err.classList.remove("hidden");
+          card.classList.add("err");
+        } else {
+          err.classList.add("hidden");
+          card.classList.remove("err");
+          const letter = sel.value;
+          const score = SCORE_MAP[letter] ?? 0;
+          total += score;
+          answers.push({ qNum: i + 1, question: items[i].q, answer: letter, score });
+        }
+      }
+      return { answers, total, allOk };
+    }
+
+    /* ===== Відправка в Apps Script (text/plain) + спінер ===== */
+    const spinner = document.getElementById('spinner');
+    async function sendToBackend(payload) {
+      if (!ENDPOINT_URL || ENDPOINT_URL.includes('ВСТАВТЕ')) return { ok: false, skip: true };
+      try {
+        const res = await fetch(ENDPOINT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        let json = {};
+        try { json = await res.json(); } catch { }
+        return { ok: res.ok && (json.ok !== false), json };
+      } catch (err) {
+        return { ok: false, error: String(err) };
+      }
+    }
+
+    /* ===== Підсумок (overlay) ===== */
+    const overlay = document.getElementById("overlay");
+    const summaryWho = document.getElementById("summaryWho");
+    const summaryScore = document.getElementById("summaryScore");
+    const summaryText = document.getElementById("summaryText");
+    const submitBtn = document.getElementById("submitBtn");
+    const validationMsg = document.getElementById("validationMsg");
+
+    submitBtn.addEventListener("click", async () => {
+      const fullName = (document.getElementById("fullName").value || "").trim();
+      const position = (document.getElementById("position").value || "").trim();
+
+      const { answers, total, allOk } = compute();
+      if (!allOk) {
+        validationMsg.textContent = "Будь ласка, дайте відповідь на всі запитання.";
+        validationMsg.classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+      validationMsg.classList.add("hidden");
+
+      const respondentId = (crypto.randomUUID && crypto.randomUUID()) || (Date.now() + "_" + Math.random().toString(36).slice(2));
+
+      spinner.style.display = 'flex';
+      const payload = { secret: SHARED_SECRET, fullName, position, respondentId, total, answers };
+      const resp = await sendToBackend(payload);
+      spinner.style.display = 'none';
+      if (!resp.ok && !resp.skip) { console.warn('Попередження: запит з помилкою', resp); }
+
+      summaryWho.textContent = `${fullName || "Без імені"} • ${position || "Посада не вказана"}`;
+      summaryScore.textContent = `${total} балів`;
+      summaryText.textContent = interpretation(total);
+      overlay.style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  </script>
+</body>
+
+</html>
